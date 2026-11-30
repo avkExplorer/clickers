@@ -5,7 +5,7 @@
 /* Layout: a product-photo studio. The 3D backpack charm stands on a seamless sweep (left, sticky); the builder sits beside it; the request and price ladder follow. */
 :root{
   --bg:#EFEEF3; --surface:#FFFFFF; --sunk:#F5F4F8; --ink:#27213A; --muted:#6B6580; --line:#DFDCE7;
-  --accent:#6A45C6; --accent-ink:#FFFFFF; --pop:#D2486E; --cap:#F1EEF7; --cap-edge:#D3CDE0; --cap-ink:#2A2340;
+  --accent:#6A45C6; --accent-ink:#FFFFFF; --pop:#C93F65; --cap:#F1EEF7; --cap-edge:#D3CDE0; --cap-ink:#2A2340;
   --studio-hi:#FAFAFC; --studio-lo:#DCDAE3; --studio-ink:#3A3350;
   --ok:#17875A; --ok-bg:#E1F4EA; --warn:#A86300; --warn-bg:#FBEFD9; --bad:#C6303F; --bad-bg:#FBE3E6;
   --display:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
@@ -2170,9 +2170,9 @@ function renderHome(){
   h+='<div class="studio-foot"><span class="hint" id="hint">A real clicker backpack charm, key by key.</span><span class="studio-acts"><button type="button" class="iconbtn" id="vreset" hidden>Reset view</button><button type="button" class="iconbtn" id="vsound" aria-pressed="true" hidden>Sound on</button></span></div></section>';
   h+='<div class="fs-only fs-colors">';
   h+='<div class="field"><span class="label">Try a base color</span><div class="colors" id="showcols">'+catalog.colors.map(function(c){return '<button type="button" class="swatch" data-show="'+c.id+'" aria-pressed="'+(S.showColor===c.id)+'" style="--c:'+esc(c.hex)+'"><i></i>'+esc(c.name)+'</button>'}).join('')+'</div></div>';
-  h+='</div><button type="button" class="frame-open" data-open="clk" aria-label="Open Clickers full screen"><span class="frame-tag"><b>Clickers</b><span>Tap to spin one 360°</span></span></button></div>';
+  h+='</div><button type="button" class="frame-open" data-open="clk" title="Open full screen"><span class="frame-tag"><b>Clickers</b><span>Tap to spin one 360°</span></span></button></div>';
   if(dk.length)h+='<div class="frame diyframe" id="fdiy">'+sparkles(5)+'<div class="pile" aria-hidden="true">'+dk.slice(0,4).map(function(k,i){return '<span class="pcard pc'+i+'">'+kitArt(k,'pimg')+'</span>'}).join('')+'</div>'+
-    '<button type="button" class="frame-open" data-open="diy" aria-label="Open DIY Coloring Kits full screen"><span class="frame-tag"><b>DIY Coloring Kits</b><span>Bears, cars and fridge magnets to paint</span></span></button></div>';
+    '<button type="button" class="frame-open" data-open="diy" title="Open full screen"><span class="frame-tag"><b>DIY Coloring Kits</b><span>Bears, cars and fridge magnets to paint</span></span></button></div>';
   h+='</section>';
   h+='<section class="steps" aria-label="How it works"><h2>How it works</h2><ol class="stepgrid">'+
     '<li><b>Tap your letters</b><span class="muted">Pick each key on the letter board, then choose cap colors and a base color.</span></li>'+
@@ -2268,7 +2268,7 @@ function bindSwipe(el){var st=null;
 function render(){
   var a=me(),v=S.view,nav=[['home','Home'],['shop','Build a backpack charm']];if(kits().length)nav.push(['kits','DIY kits']);if(S.canEdit)nav.push(['admin','Back office']);
   var ig=String(catalog.shop.instagram||'').trim(),igName=ig.replace(/\/+$/,'').split('/').pop();
-  var h='<div class="wrap"><header class="top"><button type="button" class="brand" data-go="home" aria-label="'+esc(catalog.shop.name)+' home"><img class="logo" src="'+LOGO+'" alt="" width="48" height="48"><span class="brandtx"><b>'+esc(catalog.shop.name)+'</b><small>by My Curious Hands</small></span></button>';
+  var h='<div class="wrap"><header class="top"><button type="button" class="brand" data-go="home" title="Home"><img class="logo" src="'+LOGO+'" alt="" width="48" height="48"><span class="brandtx"><b>'+esc(catalog.shop.name)+'</b><small>by My Curious Hands</small></span></button>';
   h+='<nav class="nav" aria-label="Main">'+nav.map(function(n){return '<button type="button" class="navlink" data-go="'+n[0]+'"'+(v===n[0]?' aria-current="page"':'')+'>'+n[1]+'</button>'}).join('');
   if(/^https:\/\//.test(ig))h+='<a class="iglink" href="'+esc(ig)+'" target="_blank" rel="noopener" aria-label="Instagram @'+esc(igName)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>@'+esc(igName)+'</span></a>';
   h+=a?'<button type="button" class="acct" data-go="account" aria-label="Your account"><span class="avatar" aria-hidden="true">'+esc(a.name[0]||'?')+'</span>'+esc(a.name.split(' ')[0])+'</button>':'<button type="button" class="btn small" data-go="signin">Sign in</button>';
